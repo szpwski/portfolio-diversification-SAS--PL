@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-16T10:01:43.183465Z",
+  "_captured_run_id": "r_5033c35eb203409c9abbc48f02a5f195",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ALIOR has 40 observations and 4 variables.",
+    "NOTE: The data set WORK.PKO has 40 observations and 4 variables.",
+    "NOTE: The data set WORK.ALIOR_SORT has 40 observations and 4 variables.",
+    "NOTE: PROCEDURE SORT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

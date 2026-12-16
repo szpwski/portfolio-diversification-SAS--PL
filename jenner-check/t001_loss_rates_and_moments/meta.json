@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_loss_rates_and_moments",
+  "source_file": "RiskAnalysisProject.sas",
+  "source_blob_sha": "7f2f656cbae5f6d8e6806c9b151c6b1ab5ec1aea",
+  "source_commit": "4abfaffeeccf459c6a028114bea5604e90b1e835",
+  "notes": "Daily loss rate (L = (open-close)/open*100) for Alior and PKO BP, PROC UNIVARIATE moments, TRANSPOSE/MERGE and the PROC REPORT moments table. Price CSV load replaced by 40 rows of inline mock quotes per bank; analysis steps unchanged."
+}

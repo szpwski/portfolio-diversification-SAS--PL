@@ -1,0 +1,143 @@
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  L_alior
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean                0.0550475    Sum Observations        2.2019
+                            Std Deviation      2.38991785    Variance            5.71170733
+                            Skewness           -0.2421959    Kurtosis            0.11710337
+                            Uncorrected SS     222.877795    Corrected SS        222.756586
+                            Coeff Variation    4341.55566    Std Error Mean      0.37787919
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     0.055048     Std Deviation            2.38992
+                                 Median   0.364550     Variance                 5.71171
+                                 Mode      .           Range                    9.80050
+                                                       Interquartile Range      2.54275
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  0.145675    Pr > |t|    0.8849
+                                    Sign           M         1    Pr >= |M|   0.8746
+                                    Signed Rank    S        36    Pr >= |S|   0.6345
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max        4.85840
+                                                99%             4.85840
+                                                95%             4.55760
+                                                90%             2.71475
+                                                75% Q3          1.20740
+                                                50% Median      0.36455
+                                                25% Q1         -1.33535
+                                                10%            -4.04630
+                                                5%             -4.47460
+                                                1%             -4.94210
+                                                0% Min         -4.94210
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest----
+ 
+                                          Value      Obs          Value      Obs
+
+                                        -4.9421       34         2.5132       15
+                                        -4.5601       38         2.9163       35
+                                        -4.3891       20         4.5227        6
+                                        -4.0528       27         4.5925        4
+                                        -4.0398       31         4.8584       40
+
+
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  L_pko
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean                 -0.54214    Sum Observations      -21.6856
+                            Std Deviation      1.91585993    Variance            3.67051927
+                            Skewness           0.03830229    Kurtosis            -0.0578202
+                            Uncorrected SS     154.906883    Corrected SS        143.150252
+                            Coeff Variation    -353.38841    Std Error Mean      0.30292405
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.54214     Std Deviation            1.91586
+                                 Median   -0.43575     Variance                 3.67052
+                                 Mode       .          Range                    8.35770
+                                                       Interquartile Range      2.82360
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  -1.78969    Pr > |t|    0.0813
+                                    Sign           M      -4.5    Pr >= |M|   0.1996
+                                    Signed Rank    S      -125    Pr >= |S|   0.0809
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max        3.85100
+                                                99%             3.85100
+                                                95%             2.74805
+                                                90%             1.89515
+                                                75% Q3          0.80935
+                                                50% Median     -0.43575
+                                                25% Q1         -2.01425
+                                                10%            -3.08695
+                                                5%             -3.89295
+                                                1%             -4.50670
+                                                0% Min         -4.50670
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest----
+ 
+                                          Value      Obs          Value      Obs
+
+                                        -4.5067       30         1.7549       25
+                                        -4.3017       33         2.0354       34
+                                        -3.4842       23         2.0685       14
+                                        -3.1700       32         3.4276       37
+                                        -3.0039        9         3.8510       22
+
+
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     3
+
+                                                             Momenty
+                                                                   PKO Bank
+                                                           Alior     Polski
+                                                       Bank S.A.       S.A.
+                                            N                 40         40
+                                            Min          -4.9421    -4.5067
+                                            Max           4.8584      3.851
+                                            Srednia    0.0550475   -0.54214
+                                            Mediana      0.36455   -0.43575
+                                            Skosnosc   -0.242196  0.0383023
+                                            Wariancja  5.7117073  3.6705193
+                                            STD        2.3899178  1.9158599
+                                            Kurtoza    0.1171034   -0.05782

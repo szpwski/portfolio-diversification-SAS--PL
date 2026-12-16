@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_expected_shortfall",
+  "source_file": "RiskAnalysisProject.sas",
+  "source_blob_sha": "7f2f656cbae5f6d8e6806c9b151c6b1ab5ec1aea",
+  "source_commit": "4abfaffeeccf459c6a028114bea5604e90b1e835",
+  "notes": "Expected Shortfall: sort losses descending and PROC MEANS over the top 3 observations, for each bank. Data loaded from 40 rows of inline mock quotes per bank."
+}

@@ -1,0 +1,49 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data work.cork;
+4          	call streaminit(7);
+5          	do i=1 to 30;
+6          		L_alior=rand('normal',0,2.4);
+7          		L_pko=0.5*L_alior+rand('normal',0,1.5);
+8          		output;
+9          	end;
+10         	drop i;
+11         run;
+
+NOTE: The data set WORK.CORK has 30 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13         proc iml;
+14         	use work.cork;
+15         	read all;
+16         	y=L_alior || L_pko;
+17         	n=nrow(y);
+18         	p=ncol(y);
+19         	dfchi=p*(p+1)*(p+2)/6;
+20         	q=i(n) - (1/n)*j(n, n, 1);
+21         	s=(1/(n))*t(y)*q*y;
+22         	s_inv=inv(s);
+23         	g_matrix=q*y*s_inv*t(y)*q;
+24         	beta1hat=(sum(g_matrix#g_matrix#g_matrix) )/(n*n);
+25         	beta2hat=trace(g_matrix#g_matrix)/n;
+26         	kappa1=n*beta1hat/6;
+27         	kappa2=(beta2hat - p*(p+2) ) / sqrt(8*p*(p+2)/n);
+28         	pvalskew=1 - probchi(kappa1, dfchi);
+29         	pvalkurt=2*(1 - probnorm(abs(kappa2)) );
+30         	print s;
+31         	print s_inv;
+32         	print "Mardia Test";
+33         	print kappa1 pvalskew kappa2 pvalkurt;
+34         run;
+NOTE: Module MAIN is undefined in IML; cannot be RUN.
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

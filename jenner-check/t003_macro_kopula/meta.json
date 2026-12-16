@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_kopula",
+  "source_file": "RiskAnalysisProject.sas",
+  "source_blob_sha": "7f2f656cbae5f6d8e6806c9b151c6b1ab5ec1aea",
+  "source_commit": "4abfaffeeccf459c6a028114bea5604e90b1e835",
+  "notes": "The %Kopula macro (portfolio weight a, loss L=a*L_alior+(1-a)*L_pko, UNIVARIATE and mean of the 50 worst) called for eleven weights. The copula-simulated transformacja table is replaced by a 100-row mock built with the same quantile() transformation."
+}

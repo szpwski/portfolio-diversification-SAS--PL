@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-16T10:01:43.184498Z",
+  "_captured_run_id": "r_55097c8dceff49e480b8795a698514ff",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TRANSFORMACJA has 100 observations and 4 variables.",
+    "NOTE: The data set WORK.DIV has 100 observations and 5 variables.",
+    "NOTE: PROCEDURE UNIVARIATE used (Total process time):",
+    "NOTE: The data set WORK.DIV_SORT has 100 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

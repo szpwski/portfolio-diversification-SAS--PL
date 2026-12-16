@@ -1,0 +1,23 @@
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     1
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : L_alior
+
+                                                              Mean
+                                                      ------------
+                                                         4.6578667
+                                                      ------------
+
+
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     2
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : L_pko
+
+                                                              Mean
+                                                      ------------
+                                                         3.1157000
+                                                      ------------
+

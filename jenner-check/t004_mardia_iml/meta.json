@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_mardia_iml",
+  "source_file": "RiskAnalysisProject.sas",
+  "source_blob_sha": "7f2f656cbae5f6d8e6806c9b151c6b1ab5ec1aea",
+  "source_commit": "4abfaffeeccf459c6a028114bea5604e90b1e835",
+  "notes": "Mardia multivariate-normality test in PROC IML (skewness and kurtosis statistics from the g-matrix) on a 30-row mock bivariate loss table."
+}

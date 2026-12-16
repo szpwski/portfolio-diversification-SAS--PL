@@ -1,0 +1,15 @@
+                                                   The Jenner System            10:00 Wednesday, December 16, 2026     1
+
+          s
+ 5.5637547  2.489646
+  2.489646 2.9672044
+
+        s_inv
+ 0.2877858 -0.241468
+ -0.241468 0.5396223
+
+Mardia Test
+
+  kappa1    pvalskew    kappa2    pvalkurt
+ 10.820519  0.0286569  0.3916866  0.6952898
+

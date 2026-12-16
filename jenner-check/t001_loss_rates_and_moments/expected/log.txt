@@ -1,0 +1,137 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data alior;
+4          	informat data yymmdd10. alior_otwarcie 6.2 alior_zamkniecie 6.2;
+5          	format data DDMMYYS10.;
+6          	input data alior_otwarcie alior_zamkniecie;
+7
+8          	/* 	stopa strat */
+9          	L_alior=round(((alior_otwarcie-alior_zamkniecie)/alior_otwarcie)*100, 0.0001);
+10         	datalines;
+51         ;
+52         run;
+
+NOTE: The data set WORK.ALIOR has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data pko;
+55         	informat data yymmdd10. pko_otwarcie 6.2 pko_zamkniecie 6.2;
+56         	format data DDMMYYS10.;
+57         	input data pko_otwarcie pko_zamkniecie;
+58
+59         	/* 	stopa strat */
+60         	L_pko=round(((pko_otwarcie-pko_zamkniecie)/pko_otwarcie)*100, 0.0001);
+61         	datalines;
+102        ;
+103        run;
+
+NOTE: The data set WORK.PKO has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        /* STATYSTYKI OPISOWE*/
+106        proc univariate data=alior;
+107        	var L_alior;
+108        	output out=alior_stat n=N min=Min max=Max mean=Srednia median=Mediana
+109        		var=Wariancja std=STD skew=Skosnosc kurt=Kurtoza;
+110        run;
+NOTE: The data set WORK.ALIOR_STAT has 1 observations and 9 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        proc transpose data=alior_stat out=alior_stat(drop=_LABEL_
+113        		rename=(_NAME_=Moment COL1=alior_m));
+114        run;
+NOTE: The data set WORK.ALIOR_STAT has 9 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        proc univariate data=pko;
+117        	var L_pko;
+118        	output out=pko_stat n=N min=Min max=Max mean=Srednia median=Mediana
+119        		var=Wariancja std=STD skew=Skosnosc kurt=Kurtoza;
+120        run;
+NOTE: The data set WORK.PKO_STAT has 1 observations and 9 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        proc transpose data=pko_stat out=pko_stat(drop=_LABEL_ rename=(_NAME_=Moment
+123        		COL1=pko_m));
+124        run;
+NOTE: The data set WORK.PKO_STAT has 9 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125
+126        data aliorpko_stat;
+127        	merge alior_stat pko_stat;
+128        	input number;
+129        	datalines;
+139        ;
+140        run;
+
+NOTE: There were 9 observations read from the data set WORK.ALIOR_STAT.
+NOTE: There were 9 observations read from the data set WORK.PKO_STAT.
+NOTE: The data set WORK.ALIORPKO_STAT has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+141
+142        proc sort data=aliorpko_stat;
+143        	by number;
+144        run;
+NOTE: There were 9 observations read from the data set WORK.ALIORPKO_STAT.
+NOTE: The data set WORK.ALIORPKO_STAT has 9 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+145
+146        data aliorpko_stat;
+147        	set aliorpko_stat;
+148        	drop number;
+149        run;
+
+NOTE: There were 9 observations read from the data set WORK.ALIORPKO_STAT.
+NOTE: The data set WORK.ALIORPKO_STAT has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150
+151        proc report data=aliorpko_stat nowd;
+152        	column moment ('Momenty' alior_m pko_m);
+153        	define moment / '    ' style(column)=[fontweight=bold] display;
+154        	define alior_m / 'Alior Bank S.A.' display;
+155        	define pko_m / 'PKO Bank Polski S.A.' display;
+156        run;
+
+NOTE: There were 9 observations read from the data set WORK.ALIORPKO_STAT.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

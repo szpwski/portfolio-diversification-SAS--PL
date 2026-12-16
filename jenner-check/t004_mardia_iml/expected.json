@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-16T10:01:43.185620Z",
+  "_captured_run_id": "r_7c12b1208ec3473e922bd0a4caa070a7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CORK has 30 observations and 2 variables.",
+    "NOTE: PROCEDURE IML used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

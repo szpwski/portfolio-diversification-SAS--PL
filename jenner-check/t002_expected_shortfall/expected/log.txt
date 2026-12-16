@@ -1,0 +1,77 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data alior;
+4          	informat data yymmdd10. alior_otwarcie 6.2 alior_zamkniecie 6.2;
+5          	format data DDMMYYS10.;
+6          	input data alior_otwarcie alior_zamkniecie;
+7
+8          	/* 	stopa strat */
+9          	L_alior=round(((alior_otwarcie-alior_zamkniecie)/alior_otwarcie)*100, 0.0001);
+10         	datalines;
+51         ;
+52         run;
+
+NOTE: The data set WORK.ALIOR has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data pko;
+55         	informat data yymmdd10. pko_otwarcie 6.2 pko_zamkniecie 6.2;
+56         	format data DDMMYYS10.;
+57         	input data pko_otwarcie pko_zamkniecie;
+58
+59         	/* 	stopa strat */
+60         	L_pko=round(((pko_otwarcie-pko_zamkniecie)/pko_otwarcie)*100, 0.0001);
+61         	datalines;
+102        ;
+103        run;
+
+NOTE: The data set WORK.PKO has 40 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        /* Expected Shortfall */
+106        proc sort data=alior out=alior_sort;
+107        	by descending L_alior;
+108
+109        proc means data=alior_sort (obs=3) mean;
+NOTE: There were 40 observations read from the data set WORK.ALIOR.
+NOTE: The data set WORK.ALIOR_SORT has 40 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        	var L_alior;
+111        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        proc sort data=pko out=pko_sort;
+114        	by descending L_pko;
+115
+116        proc means data=pko_sort (obs=3) mean;
+NOTE: There were 40 observations read from the data set WORK.PKO.
+NOTE: The data set WORK.PKO_SORT has 40 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        	var L_pko;
+118        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
